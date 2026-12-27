@@ -138,3 +138,4 @@ output/
 *.h5
 *.xdmf
 *.bp/
+*.DS_STORE
