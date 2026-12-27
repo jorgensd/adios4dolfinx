@@ -20,13 +20,16 @@ The `adios4dolfinx` library extends the [DOLFINx](https://github.com/FEniCS/dolf
 
 ## Installation
 
-Compatibility with DOLFINx:
+Guaranteed compatibility with DOLFINx:
 
+- ADIOS4DOLFINx v0.12.0 is compatible with DOLFINx v0.12.x
 - ADIOS4DOLFINx v0.11.0 is compatible with DOLFINx v0.11.x
 - ADIOS4DOLFINx v0.10.0 is compatible with DOLFINx v0.10.x
 - ADIOS4DOLFINx v0.9.6 is compatible with DOLFINx v0.9.x
 - ADIOS4DOLFINx v0.8.1 is compatible with DOLFINx v0.8.x
 - ADIOS4DOLFINx v0.7.3 is compatible with DOLFINx v0.7.x
+
+Some of the newer releases have backwards compatibility, see the pyproject.toml in the relevant release.
 
 ### Dependencies
 

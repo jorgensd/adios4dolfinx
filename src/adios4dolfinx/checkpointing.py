@@ -187,6 +187,7 @@ def write_meshtags(
     meshtags: dolfinx.mesh.MeshTags,
     engine: str = "BP4",
     meshtag_name: typing.Optional[str] = None,
+    num_threads: int = 1,
 ):
     """
     Write meshtags associated with input mesh to file.
@@ -201,6 +202,8 @@ def write_meshtags(
         meshtags: The meshtags to write to file
         engine: Adios2 Engine
         meshtag_name: Name of the meshtag. If None, the meshtag name is used.
+        num_threads: Number of threads used to compute the geometry dofs of the
+            tagged entities. Ignored if DOLFINx does not support it (<0.12).
     """
     tag_entities = meshtags.indices
     dim = meshtags.dim
@@ -220,8 +223,12 @@ def write_meshtags(
     else:
         num_dofs_per_entity = len(dof_layout.entity_closure_dofs(dim, 0))
 
-    entities_to_geometry = dolfinx.cpp.mesh.entities_to_geometry(
-        mesh._cpp_object, dim, local_tag_entities, False
+    # Threading was introduced in DOLFINx 0.12
+    kwargs: dict[str, typing.Any] = {}
+    if "num_threads" in inspect.signature(dolfinx.mesh.entities_to_geometry).parameters:
+        kwargs["num_threads"] = num_threads
+    entities_to_geometry = dolfinx.mesh.entities_to_geometry(
+        mesh, dim, local_tag_entities, **kwargs
     )
 
     indices = mesh.geometry.index_map().local_to_global(entities_to_geometry.reshape(-1))
